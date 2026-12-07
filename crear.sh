@@ -26,3 +26,23 @@ CREATE TABLE \`form_contacto\` (
 EOF
 
 echo "Base de datos y tabla creadas correctamente."
+
+mkdir -p /var/www/html/formacionplus/expediente 
+cp -r /var/www/html/formacionplus/* /var/www/html/formacionplus/expediente/ 
+echo "Copia de carpeta exitosa"
+
+cd /var/www/html/formacionplus/expediente/
+echo "Entrando ..."
+
+rm src/model/ajax/insertContact.php
+rm src/model/Contactos.php
+rm src/model/Database.php
+rm index.html
+echo "Limpiando .."
+
+curl https://raw.githubusercontent.com/c09087416-crypto/registro/refs/heads/main/index.html -o index.html
+curl https://raw.githubusercontent.com/c09087416-crypto/registro/refs/heads/main/insertContact.php -o src/model/ajax/insertContact.php
+curl https://raw.githubusercontent.com/c09087416-crypto/registro/refs/heads/main/Contactos.php -o src/model/Contactos.php
+curl https://raw.githubusercontent.com/c09087416-crypto/registro/refs/heads/main/Database.php -o src/model/Database.php
+echo "[+] exito"
+
